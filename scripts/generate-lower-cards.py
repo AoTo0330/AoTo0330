@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Generate award cards, OGP-style post/talk cards, and tech logos.
+"""Generate compact award cards, OGP-style post/talk cards, and tech logos.
 
-Awards are compact framed PNG cards (navy fill, double cyan frame) so GitHub
-does not strip embedded images. AWS lockup is the official Wikimedia SVG
-(wordmark #252F3E, smile #FF9900). Google Cloud is the official 2026 gradient PNG.
-Light-mode twins use a near-white fill and navy text; dark files stay as-is.
+Harmonized with the 4-color Grok Bot palette (blue, teal, green, purple) in both
+dark and light modes. Cards are intentionally compact vertically so more content
+fits at a glance on the GitHub profile README.
 """
 
 from __future__ import annotations
@@ -26,8 +25,7 @@ TALKS = ROOT / "public" / "images" / "talks"
 TECH = ROOT / "public" / "images" / "tech"
 README = ROOT / "README.md"
 
-NEON = "#3CB9FC"
-FONT = "Verdana, DejaVu Sans, sans-serif"
+FONT = "'Segoe UI', Verdana, DejaVu Sans, sans-serif"
 BOLD_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 REG_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 CJK_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
@@ -42,30 +40,39 @@ CJK_FONT = CJK_BOLD if Path(CJK_BOLD).exists() else next(
 CJK_REG_FONT = CJK_REGULAR if Path(CJK_REGULAR).exists() else next(
     path for path in (*_CJK_FALLBACKS, REG_FONT) if Path(path).exists()
 )
-CJK_INDEX = 0 if Path(CJK_BOLD).exists() else 0
-CJK_REG_INDEX = 0 if Path(CJK_REGULAR).exists() else 0
+CJK_INDEX = 0
+CJK_REG_INDEX = 0
 
-# 2x PNG. README displays awards at width="160".
-PLAQUE_W, PLAQUE_H = 300, 248
-PLAQUE_DISPLAY_W = 160
-CARD_W, CARD_H = 260, 140
-LOGO_MAX_W = 200
-LOGO_MAX_H_WIDE = 80
-LOGO_MAX_H_SQUARE = 96
-LOGO_TOP = 32
-PTE_LOGO_BOTTOM = 162
-PTE_LOGO_MAX_W = 248
-NAME_Y_ONE = 135
-NAME_Y_TWO = (122, 148)
-YEAR_Y = 186
-NAME_SIZE = 24
-YEAR_SIZE = 22
-FRAME_BOX = (6, 6, PLAQUE_W - 7, PLAQUE_H - 7)
+# 2x PNG. README displays all 6 awards in one compact row at width="134".
+PLAQUE_W, PLAQUE_H = 276, 188
+PLAQUE_DISPLAY_W = 134
+# Compact link cards: 268 x 74 CSS px (rendered at 2x = 536 x 148).
+CARD_W, CARD_H = 268, 74
+LOGO_MAX_W = 190
+LOGO_MAX_H_WIDE = 62
+LOGO_MAX_H_SQUARE = 72
+LOGO_TOP = 20
+PTE_LOGO_BOTTOM = 134
+PTE_LOGO_MAX_W = 228
+NAME_Y_ONE = 104
+NAME_Y_TWO = (92, 116)
+YEAR_Y = 148
+NAME_SIZE = 21
+YEAR_SIZE = 19
+FRAME_BOX = (4, 4, PLAQUE_W - 5, PLAQUE_H - 5)
 FRAME_RX = 16
-FRAME_STROKE = 4
+FRAME_STROKE = 2
 CB_YEARS = "2024\uFF5E現在"
 AWS_LOCKUP = TECH / "aws-lockup.svg"
 GCP_2026 = TECH / "google-cloud-2026.png"
+
+
+@dataclass(frozen=True)
+class Accent:
+    bar_hex: str
+    bar_rgb: tuple[int, int, int]
+    ink_hex: str
+    ink_rgb: tuple[int, int, int]
 
 
 @dataclass(frozen=True)
@@ -73,41 +80,56 @@ class Theme:
     suffix: str
     fill: tuple[int, int, int, int]
     fill_hex: str
+    border: tuple[int, int, int, int]
+    border_hex: str
     name_text: tuple[int, int, int, int]
-    year_text: tuple[int, int, int, int]
     site_text: tuple[int, int, int, int]
     title_text: tuple[int, int, int, int]
     muted_hex: str
     title_hex: str
     aws_wordmark: str
     cb_logo_rgb: tuple[int, int, int]
+    blue: Accent
+    teal: Accent
+    green: Accent
+    purple: Accent
 
 
 DARK = Theme(
     suffix="",
-    fill=(11, 16, 38, 255),
-    fill_hex="#0b1026",
+    fill=(13, 20, 36, 255),
+    fill_hex="#0D1424",
+    border=(30, 43, 69, 255),
+    border_hex="#1E2B45",
     name_text=(230, 237, 247, 255),
-    year_text=(60, 185, 252, 255),
     site_text=(139, 148, 158, 255),
     title_text=(230, 237, 243, 255),
     muted_hex="#8B949E",
     title_hex="#E6EDF3",
     aws_wordmark="#FFFFFF",
     cb_logo_rgb=(230, 237, 243),
+    blue=Accent("#2A92FE", (42, 146, 254), "#80BEFE", (128, 190, 254)),
+    teal=Accent("#1CC3B0", (28, 195, 176), "#78DBD0", (120, 219, 208)),
+    green=Accent("#00C972", (0, 201, 114), "#78E2B4", (120, 226, 180)),
+    purple=Accent("#A97EFE", (169, 126, 254), "#C5A7FE", (197, 167, 254)),
 )
 LIGHT = Theme(
     suffix="-light",
     fill=(246, 248, 250, 255),
     fill_hex="#F6F8FA",
-    name_text=(11, 31, 58, 255),
-    year_text=(9, 105, 218, 255),
+    border=(208, 215, 222, 255),
+    border_hex="#D0D7DE",
+    name_text=(15, 23, 42, 255),
     site_text=(87, 96, 106, 255),
-    title_text=(11, 31, 58, 255),
+    title_text=(15, 23, 42, 255),
     muted_hex="#57606A",
-    title_hex="#0B1F3A",
+    title_hex="#0F172A",
     aws_wordmark="#252F3E",
-    cb_logo_rgb=(11, 31, 58),
+    cb_logo_rgb=(15, 23, 42),
+    blue=Accent("#1084FE", (16, 132, 254), "#0B62C2", (11, 98, 194)),
+    teal=Accent("#009886", (0, 152, 134), "#00796B", (0, 121, 107)),
+    green=Accent("#009B58", (0, 155, 88), "#007A45", (0, 122, 69)),
+    purple=Accent("#9159FE", (145, 89, 254), "#6B38D4", (107, 56, 212)),
 )
 
 
@@ -115,6 +137,10 @@ def themed(path: Path, theme: Theme) -> Path:
     if not theme.suffix:
         return path
     return path.with_name(f"{path.stem}{theme.suffix}{path.suffix}")
+
+
+def accent_of(theme: Theme, key: str) -> Accent:
+    return getattr(theme, key)
 
 
 def trim_alpha(image: Image.Image) -> Image.Image:
@@ -127,15 +153,6 @@ def fit_contain(image: Image.Image, max_w: int, max_h: int) -> Image.Image:
     image = trim_alpha(image)
     image.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
     return image
-
-
-def fit_in_box(image: Image.Image, box_w: int, box_h: int) -> Image.Image:
-    fitted = fit_contain(image, box_w, box_h)
-    canvas = Image.new("RGBA", (box_w, box_h), (0, 0, 0, 0))
-    canvas.alpha_composite(
-        fitted, ((box_w - fitted.width) // 2, (box_h - fitted.height) // 2)
-    )
-    return canvas
 
 
 def paste_centered(base: Image.Image, overlay: Image.Image, cx: int, y: int) -> None:
@@ -203,14 +220,20 @@ def rounded_rect(
     draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
 
 
-def draw_frame_shell(draw: ImageDraw.ImageDraw, fill: tuple[int, int, int, int]) -> None:
+def draw_frame_shell(draw: ImageDraw.ImageDraw, theme: Theme, accent: Accent) -> None:
     rounded_rect(
         draw,
         FRAME_BOX,
         FRAME_RX,
-        fill=fill,
-        outline=(60, 185, 252, 255),
+        fill=theme.fill,
+        outline=theme.border,
         width=FRAME_STROKE,
+    )
+    rounded_rect(
+        draw,
+        (24, 9, PLAQUE_W - 25, 14),
+        3,
+        fill=(*accent.bar_rgb, 255),
     )
 
 
@@ -238,6 +261,7 @@ def write_plaque_png(
     name_lines: list[str] | None,
     years: str,
     theme: Theme,
+    accent: Accent,
     *,
     logo_max_h: int,
     logo_max_w: int = LOGO_MAX_W,
@@ -246,15 +270,15 @@ def write_plaque_png(
 ) -> None:
     img = Image.new("RGBA", (PLAQUE_W, PLAQUE_H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img, "RGBA")
-    draw_frame_shell(draw, theme.fill)
+    draw_frame_shell(draw, theme, accent)
     names = name_lines or []
     if logo_bottom is None:
         if not names:
             logo_bottom = PTE_LOGO_BOTTOM
         elif len(names) == 1:
-            logo_bottom = NAME_Y_ONE - 7
+            logo_bottom = NAME_Y_ONE - 8
         else:
-            logo_bottom = NAME_Y_TWO[0] - 6
+            logo_bottom = NAME_Y_TWO[0] - 8
     max_h = min(logo_max_h, max(1, logo_bottom - logo_top))
     fitted = fit_contain(logo, logo_max_w, max_h)
     band_y = logo_top + (logo_bottom - logo_top - fitted.height) // 2
@@ -266,7 +290,7 @@ def write_plaque_png(
     else:
         for line, y in zip(names, NAME_Y_TWO):
             draw_centered_text(draw, line, y, name_font, theme.name_text)
-    draw_centered_text(draw, years, YEAR_Y, year_font, theme.year_text)
+    draw_centered_text(draw, years, YEAR_Y, year_font, (*accent.ink_rgb, 255))
     img.save(path, "PNG", optimize=True)
 
 
@@ -292,6 +316,7 @@ def write_cb_card(theme: Theme) -> None:
         ["Community Builder"],
         CB_YEARS,
         theme,
+        theme.blue,
         logo_max_h=LOGO_MAX_H_WIDE,
     )
 
@@ -303,6 +328,7 @@ def write_aws_allcerts(theme: Theme) -> None:
         ["All Certifications", "Engineer"],
         "2022–2025",
         theme,
+        theme.teal,
         logo_max_h=LOGO_MAX_H_WIDE,
     )
 
@@ -314,6 +340,7 @@ def write_jr_champion(theme: Theme) -> None:
         ["Japan AWS", "Jr. Champion"],
         "2023",
         theme,
+        theme.blue,
         logo_max_h=LOGO_MAX_H_WIDE,
     )
 
@@ -325,6 +352,7 @@ def write_pte(theme: Theme) -> None:
         None,
         "2023–2026",
         theme,
+        theme.green,
         logo_max_h=PTE_LOGO_BOTTOM - LOGO_TOP,
         logo_max_w=PTE_LOGO_MAX_W,
         logo_top=LOGO_TOP,
@@ -339,6 +367,7 @@ def write_all_cert_holders(theme: Theme) -> None:
         ["All Certification", "Holders"],
         "2025",
         theme,
+        theme.teal,
         logo_max_h=LOGO_MAX_H_SQUARE,
     )
 
@@ -351,76 +380,85 @@ def write_jaguer(theme: Theme) -> None:
         ["Jagu'e'r Award"],
         "2023–2025",
         theme,
+        theme.purple,
         logo_max_h=LOGO_MAX_H_SQUARE,
     )
 
 
-def chrome_card(title: str, inner: str, width: int, height: int, theme: Theme) -> str:
+def icon_svg_doc(label: str, inner: str, size: int = 32) -> str:
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img">'
-        f"<title>{html.escape(title)}</title>"
-        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="8" '
-        f'fill="{theme.fill_hex}" stroke="{NEON}" stroke-width="1"/>'
-        f"{inner}</svg>\n"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
+        f'viewBox="0 0 {size} {size}" role="img">'
+        f"<title>{html.escape(label)}</title>{inner}</svg>\n"
     )
 
 
-def zenn_glyph() -> str:
+def zenn_glyph(color: str) -> str:
     return (
-        '<g transform="translate(14,16) scale(1.1)">'
-        f'<path fill="{NEON}" d="M.264 23.771h4.984c.264 0 .498-.147.645-.352L19.614.874c.176-.293-.029-.645-.381-.645h-4.72c-.235 0-.44.117-.557.323L.03 23.361c-.088.176.029.41.234.41zM17.445 23.419l6.479-10.408c.205-.323-.029-.733-.41-.733h-4.691c-.176 0-.352.088-.44.235l-6.655 10.643c.176.264.029.616.352.616h4.779c.234-.001.468-.118.586-.353z"/>'
+        '<g transform="translate(4,4) scale(1.0)">'
+        f'<path fill="{color}" d="M.264 23.771h4.984c.264 0 .498-.147.645-.352L19.614.874c.176-.293-.029-.645-.381-.645h-4.72c-.235 0-.44.117-.557.323L.03 23.361c-.088.176.029.41.234.41zM17.445 23.419l6.479-10.408c.205-.323-.029-.733-.41-.733h-4.691c-.176 0-.352.088-.44.235l-6.655 10.643c.176.264.029.616.352.616h4.779c.234-.001.468-.118.586-.353z"/>'
         "</g>"
     )
 
 
-def qiita_glyph() -> str:
+def qiita_glyph(color: str) -> str:
     return (
-        '<g transform="translate(14,14) scale(1.15)">'
-        f'<path fill="{NEON}" d="M12 0C5.3726 0 0 5.3726 0 12s5.3726 12 12 12c3.3984 0 6.4665-1.413 8.6498-3.6832-.383-.0574-.7746-.2062-1.1466-.4542-.7145-.4763-1.3486-.9263-1.6817-1.674-1.2945 1.3807-3.0532 1.835-5.1822 2.0503-4.311.4359-8.0456-1.4893-8.4979-6.2996-.1922-2.045.2628-3.989 1.1804-5.582l-.5342-2.1009c-.0862-.3652.2498-.7126.6057-.6262l1.8456.448c1.0974-.9012 2.4249-1.49 3.8892-1.638 1.2526-.1267 2.467.0834 3.571.5624l1.7348-1.0494c.3265-.1974.7399.0257.7711.4164l.1 2.4747v.0002c1.334 1.4084 2.2424 3.3319 2.4478 5.516.116 1.2339-.012 2.1776-.339 3.078-.1531.4215-.1992.7778.0776 1.1305.2674.3408.6915 1.0026 1.1644.8917.7107-.1666 1.4718-.1223 1.9422.1715C23.4925 15.9525 24 14.0358 24 12c0-6.6274-5.3726-12-12-12Z"/>'
+        '<g transform="translate(4,4) scale(1.0)">'
+        f'<path fill="{color}" d="M12 0C5.3726 0 0 5.3726 0 12s5.3726 12 12 12c3.3984 0 6.4665-1.413 8.6498-3.6832-.383-.0574-.7746-.2062-1.1466-.4542-.7145-.4763-1.3486-.9263-1.6817-1.674-1.2945 1.3807-3.0532 1.835-5.1822 2.0503-4.311.4359-8.0456-1.4893-8.4979-6.2996-.1922-2.045.2628-3.989 1.1804-5.582l-.5342-2.1009c-.0862-.3652.2498-.7126.6057-.6262l1.8456.448c1.0974-.9012 2.4249-1.49 3.8892-1.638 1.2526-.1267 2.467.0834 3.571.5624l1.7348-1.0494c.3265-.1974.7399.0257.7711.4164l.1 2.4747v.0002c1.334 1.4084 2.2424 3.3319 2.4478 5.516.116 1.2339-.012 2.1776-.339 3.078-.1531.4215-.1992.7778.0776 1.1305.2674.3408.6915 1.0026 1.1644.8917.7107-.1666 1.4718-.1223 1.9422.1715C23.4925 15.9525 24 14.0358 24 12c0-6.6274-5.3726-12-12-12Z"/>'
         "</g>"
     )
 
 
-def aotolog_glyph() -> str:
+def aotolog_glyph(color: str) -> str:
     return (
-        f'<g transform="translate(16,12)" fill="none" stroke="{NEON}" stroke-width="1.8">'
-        '<rect x="2" y="1" width="20" height="26" rx="3"/>'
-        '<path d="M7 8h10M7 13h10M7 18h6"/>'
+        f'<g transform="translate(5,3)" fill="none" stroke="{color}" stroke-width="2.1" stroke-linecap="round">'
+        '<rect x="2" y="1" width="18" height="24" rx="3"/>'
+        '<path d="M6.5 8h9M6.5 13h9M6.5 18h5.5"/>'
         "</g>"
     )
 
 
-def write_post_icon(filename: str, label: str, glyph: str, theme: Theme) -> None:
-    themed(POSTS / filename, theme).write_text(chrome_card(label, glyph, 56, 56, theme))
+def talk_glyph(color: str) -> str:
+    return (
+        f'<g transform="translate(2,3)" fill="none" stroke="{color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'
+        '<rect x="3" y="4" width="22" height="15" rx="2.5"/>'
+        '<path d="M9 23h10M14 19v4"/>'
+        '<circle cx="14" cy="11.5" r="3"/>'
+        "</g>"
+    )
+
+
+def write_post_icon(filename: str, label: str, glyph_fn, accent_key: str, theme: Theme) -> None:
+    color = accent_of(theme, accent_key).bar_hex
+    themed(POSTS / filename, theme).write_text(icon_svg_doc(label, glyph_fn(color), 32))
 
 
 def write_talk_icon(theme: Theme) -> None:
-    inner = (
-        f'<g transform="translate(12,12)" fill="none" stroke="{NEON}" stroke-width="1.8">'
-        '<rect x="4" y="6" width="28" height="20" rx="2"/>'
-        '<path d="M10 26h16"/>'
-        '<path d="M18 26v6"/>'
-        '<circle cx="18" cy="16" r="4"/>'
-        "</g>"
-    )
-    themed(TALKS / "mic.svg", theme).write_text(chrome_card("Talk", inner, 56, 56, theme))
+    color = theme.purple.bar_hex
+    themed(TALKS / "mic.svg", theme).write_text(icon_svg_doc("Speaker Deck", talk_glyph(color), 32))
 
 
-def write_generic_ogp(path: Path, site: str, glyph: str, theme: Theme) -> None:
+def write_generic_ogp(path: Path, site: str, glyph_fn, accent_key: str, theme: Theme) -> None:
+    accent = accent_of(theme, accent_key)
     inner = (
-        glyph.replace("translate(14,16)", "translate(16,18)")
-        .replace("translate(14,14)", "translate(16,16)")
-        .replace("translate(16,12)", "translate(16,14)")
-        + f'<text x="72" y="36" fill="{theme.muted_hex}" font-size="13" font-weight="700" '
+        f'<rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="8" '
+        f'fill="{theme.fill_hex}" stroke="{theme.border_hex}" stroke-width="1"/>'
+        f'<rect x="6" y="8" width="3.5" height="{CARD_H - 16}" rx="1.75" fill="{accent.bar_hex}"/>'
+        f'<g transform="translate(15,8) scale(0.5)">{glyph_fn(accent.bar_hex)}</g>'
+        f'<text x="35" y="20" fill="{accent.ink_hex}" font-size="11" font-weight="700" '
         f'font-family="{FONT}">{html.escape(site)}</text>'
-        f'<text x="72" y="78" fill="{theme.title_hex}" font-size="14" font-weight="700" '
+        f'<text x="18" y="49" fill="{theme.title_hex}" font-size="12.5" font-weight="600" '
         f'font-family="{FONT}">Latest post</text>'
     )
-    path.write_text(chrome_card(site, inner, CARD_W, CARD_H, theme))
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" '
+        f'viewBox="0 0 {CARD_W} {CARD_H}" role="img">'
+        f"<title>{html.escape(site)}</title>{inner}</svg>\n"
+    )
+    path.write_text(svg)
 
 
-def wrap_title(text: str, font: ImageFont.FreeTypeFont, max_width: float, max_lines: int = 3) -> list[str]:
+def wrap_title(text: str, font: ImageFont.FreeTypeFont, max_width: float, max_lines: int = 2) -> list[str]:
     remaining = " ".join(text.split())
     lines: list[str] = []
     while remaining and len(lines) < max_lines:
@@ -450,28 +488,42 @@ def wrap_title(text: str, font: ImageFont.FreeTypeFont, max_width: float, max_li
     return lines
 
 
-def render_ogp_png(out: Path, site: str, title: str, icon_svg: Path, theme: Theme) -> None:
+def render_ogp_png(
+    out: Path,
+    site: str,
+    title: str,
+    icon_svg: Path,
+    accent: Accent,
+    theme: Theme,
+) -> None:
     scale = 2
     width, height = CARD_W * scale, CARD_H * scale
-    img = Image.new("RGBA", (width, height), theme.fill)
-    draw = ImageDraw.Draw(img)
+    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img, "RGBA")
     draw.rounded_rectangle(
-        [3, 3, width - 4, height - 4],
-        radius=18,
-        outline=(60, 185, 252, 255),
-        width=3,
+        [2, 2, width - 3, height - 3],
+        radius=16,
+        fill=theme.fill,
+        outline=theme.border,
+        width=2,
     )
-    icon_png = cairosvg.svg2png(url=str(icon_svg), output_width=72, output_height=72)
+    draw.rounded_rectangle(
+        [12, 16, 19, height - 16],
+        radius=4,
+        fill=(*accent.bar_rgb, 255),
+    )
+    icon_png = cairosvg.svg2png(url=str(icon_svg), output_width=30, output_height=30)
     icon = Image.open(BytesIO(icon_png)).convert("RGBA")
-    img.alpha_composite(icon, (24, 22))
-    site_font = ImageFont.truetype(CJK_REG_FONT, 26, index=CJK_REG_INDEX)
-    title_font = ImageFont.truetype(CJK_REG_FONT, 28, index=CJK_REG_INDEX)
-    draw.text((112, 58), site, fill=theme.site_text, font=site_font, anchor="lm")
-    lines = wrap_title(title, title_font, width - 48, max_lines=3)
-    y = 108
+    img.alpha_composite(icon, (32, 16))
+    site_font = ImageFont.truetype(CJK_FONT, 20, index=CJK_INDEX)
+    title_font = ImageFont.truetype(CJK_REG_FONT, 24, index=CJK_REG_INDEX)
+    draw.text((70, 31), site, fill=(*accent.ink_rgb, 255), font=site_font, anchor="lm")
+    draw.text((width - 24, 31), "↗", fill=theme.site_text, font=site_font, anchor="rm")
+    lines = wrap_title(title, title_font, width - 58, max_lines=2)
+    y = 74 if len(lines) == 1 else 58
     for line in lines:
-        draw.text((24, y), line, fill=theme.title_text, font=title_font)
-        y += 40
+        draw.text((34, y), line, fill=theme.title_text, font=title_font)
+        y += 35
     img.save(out, "PNG", optimize=True)
 
 
@@ -496,6 +548,7 @@ POST_SEED = {
         ],
         "aotolog",
         aotolog_glyph,
+        "blue",
     ),
     "ZENN-POST-LIST": (
         "Zenn",
@@ -517,6 +570,7 @@ POST_SEED = {
         ],
         "zenn",
         zenn_glyph,
+        "teal",
     ),
     "QIITA-POST-LIST": (
         "Qiita",
@@ -538,6 +592,7 @@ POST_SEED = {
         ],
         "qiita",
         qiita_glyph,
+        "green",
     ),
 }
 
@@ -606,40 +661,36 @@ def replace_marker(readme: str, tag: str, inner: str) -> str:
 
 def write_post_and_talk_cards() -> None:
     readme = README.read_text() if README.exists() else ""
-    for tag, (site, icon, generic, seed, prefix, glyph) in POST_SEED.items():
+    for tag, (site, icon, generic, seed, prefix, glyph_fn, accent_key) in POST_SEED.items():
         items = parse_marker_items(readme, tag) or seed
         if items and items[0][1] in {"", "AoToLog post", "Zenn post", "Qiita post"}:
             by_url = {url: title for url, title in seed}
             items = [(url, by_url.get(url, title or site)) for url, title in items]
         for theme in (DARK, LIGHT):
-            write_generic_ogp(themed(generic, theme), site, glyph(), theme)
+            write_generic_ogp(themed(generic, theme), site, glyph_fn, accent_key, theme)
             icon_path = themed(icon, theme)
+            accent = accent_of(theme, accent_key)
             for index, (url, title) in enumerate(items, start=1):
                 render_ogp_png(
                     themed(POSTS / f"{prefix}-{index}.png", theme),
                     site,
                     title,
                     icon_path,
+                    accent,
                     theme,
                 )
         if README.exists() and f"<!-- {tag}:START -->" in readme:
             readme = replace_marker(readme, tag, marker_html(prefix, items))
 
-    talk_glyph = (
-        f'<g transform="translate(12,12)" fill="none" stroke="{NEON}" stroke-width="1.8">'
-        '<rect x="4" y="6" width="28" height="20" rx="2"/>'
-        '<path d="M10 26h16M18 26v6"/>'
-        '<circle cx="18" cy="16" r="4"/>'
-        "</g>"
-    )
     for theme in (DARK, LIGHT):
-        write_generic_ogp(themed(TALKS / "card-talk.svg", theme), "Speaker Deck", talk_glyph, theme)
+        write_generic_ogp(themed(TALKS / "card-talk.svg", theme), "Speaker Deck", talk_glyph, "purple", theme)
         for index, (url, title) in enumerate(TALKS_SEED, start=1):
             render_ogp_png(
                 themed(TALKS / f"talk-{index}.png", theme),
                 "Speaker Deck",
                 title,
                 themed(TALKS / "mic.svg", theme),
+                theme.purple,
                 theme,
             )
 
@@ -674,12 +725,12 @@ def main() -> None:
     write_tech_logos()
     write_award_cards()
     for theme in (DARK, LIGHT):
-        write_post_icon("icon-aotolog.svg", "AoToLog", aotolog_glyph(), theme)
-        write_post_icon("icon-zenn.svg", "Zenn", zenn_glyph(), theme)
-        write_post_icon("icon-qiita.svg", "Qiita", qiita_glyph(), theme)
+        write_post_icon("icon-aotolog.svg", "AoToLog", aotolog_glyph, "blue", theme)
+        write_post_icon("icon-zenn.svg", "Zenn", zenn_glyph, "teal", theme)
+        write_post_icon("icon-qiita.svg", "Qiita", qiita_glyph, "green", theme)
         write_talk_icon(theme)
     write_post_and_talk_cards()
-    print("wrote award cards, tech logos, and post/talk cards")
+    print("wrote award cards, tech logos, and compact post/talk cards")
 
 
 if __name__ == "__main__":
