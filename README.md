@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=105&section=header&text=Kento%20Kimura&fontSize=40&fontAlignY=40&animation=twinkling&color=0:0d1b36,33:09262c,67:0b2820,100:1e1638&fontColor=e6edf3" />
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&height=105&section=header&text=Kento%20Kimura&fontSize=40&fontAlignY=40&animation=twinkling&color=0:e8f3ff,33:e5f8f5,67:e6f8ef,100:f1ebff&fontColor=0f172a" />
-    <img src="https://capsule-render.vercel.app/api?type=waving&height=105&section=header&text=Kento%20Kimura&fontSize=40&fontAlignY=40&animation=twinkling&color=0:e8f3ff,33:e5f8f5,67:e6f8ef,100:f1ebff&fontColor=0f172a" alt="Kento Kimura" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=108&section=header&text=Kento%20Kimura&fontSize=40&fontAlignY=40&animation=twinkling&color=0%3A0e2a5c%2C33%3A093b42%2C67%3A0b3b2d%2C100%3A2a1a52&fontColor=e6edf3" />
+    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&height=108&section=header&text=Kento%20Kimura&fontSize=40&fontAlignY=40&animation=twinkling&color=0%3Adbeeff%2C33%3Ad6f5f0%2C67%3Ad7f7e6%2C100%3Aeae0ff&fontColor=0f172a" />
+    <img src="https://capsule-render.vercel.app/api?type=waving&height=108&section=header&text=Kento%20Kimura&fontSize=40&fontAlignY=40&animation=twinkling&color=0%3Adbeeff%2C33%3Ad6f5f0%2C67%3Ad7f7e6%2C100%3Aeae0ff&fontColor=0f172a" alt="Kento Kimura" />
   </picture>
 </p>
 
@@ -26,7 +26,11 @@
   <a href="https://zenn.dev/aotolog"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/badges/zenn-likes.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/badges/zenn-likes-light.svg" /><img src="./public/images/badges/zenn-likes-light.svg" alt="Zenn likes" /></picture></a>
   <a href="https://qiita.com/aoto0330"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/badges/qiita-contributions.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/badges/qiita-contributions-light.svg" /><img src="./public/images/badges/qiita-contributions-light.svg" alt="Qiita contributions" /></picture></a>
   <a href="https://speakerdeck.com/aoto"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/badges/speakerdeck-views.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/badges/speakerdeck-views-light.svg" /><img src="./public/images/badges/speakerdeck-views-light.svg" alt="Speaker Deck views" /></picture></a>
-  <img src="https://hits.sh/github.com/AoTo0330.svg?style=for-the-badge&label=Profile%20views&color=2a92fe&labelColor=0d1424" alt="Profile views" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://hits.sh/github.com/AoTo0330.svg?style=for-the-badge&label=Profile%20views&color=2a92fe&labelColor=0d1424" />
+    <source media="(prefers-color-scheme: light)" srcset="https://hits.sh/github.com/AoTo0330.svg?style=for-the-badge&label=Profile%20views&color=1084fe&labelColor=57606a" />
+    <img src="https://hits.sh/github.com/AoTo0330.svg?style=for-the-badge&label=Profile%20views&color=1084fe&labelColor=57606a" alt="Profile views" />
+  </picture>
 </p>
 
 ## ⚡ Specialization & Expertise
@@ -47,8 +51,8 @@
 </div>
 
 <p align="center">
-<b>AWS</b> — Community Builder（Cloud&nbsp;Ops）：<a href="https://aws.amazon.com/jp/developer/community/community-builders/community-builders-directory/?cb-cards.q=kento%2Bkimura">2024～現在</a>&nbsp;|&nbsp;All Certs：<a href="https://aws.amazon.com/jp/blogs/psa/2022-apn-all-aws-certifications-engineers/">2022</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2023-japan-aws-all-certifications-engineers/">2023</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2024-japan-aws-all-certifications-engineers/">2024</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2025-japan-all-aws-certifications-engineers/">2025</a>&nbsp;|&nbsp;Jr. Champion：<a href="https://aws.amazon.com/jp/blogs/psa/2023-japan-aws-jr-champions/">2023</a><br />
-<b>Google Cloud</b> — Partner Top Engineer：<a href="https://cloud.google.com/blog/ja/topics/partners/partner-top-engineer-2023-award-winners?hl=ja">2023</a>·<a href="https://cloud.google.com/blog/ja/topics/partners/partner-top-engineer-2024-award-winners?hl=ja">2024</a>·<a href="https://cloud.google.com/blog/ja/topics/partners/partner-top-engineer-2025-award-winners?hl=ja">2025</a>·<a href="https://cloud.google.com/blog/ja/topics/partners/announcing-the-winners-of-the-google-cloud-partner-top-engineer-2026-award-program?hl=ja">2026</a>&nbsp;|&nbsp;All Cert Holders：<a href="https://cloud.google.com/blog/ja/topics/partners/google-cloud-partner-all-certification-holders-2025?hl=ja">2025</a>&nbsp;|&nbsp;Jagu'e'r：2023·2024（Excellent）·2025（Grand&nbsp;Prize）
+<b>AWS</b> — Community Builder：<a href="https://aws.amazon.com/jp/developer/community/community-builders/community-builders-directory/?cb-cards.q=kento%2Bkimura">2024～現在</a>&nbsp;|&nbsp;All Certs：<a href="https://aws.amazon.com/jp/blogs/psa/2022-apn-all-aws-certifications-engineers/">2022</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2023-japan-aws-all-certifications-engineers/">2023</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2024-japan-aws-all-certifications-engineers/">2024</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2025-japan-all-aws-certifications-engineers/">2025</a>&nbsp;|&nbsp;Jr. Champion：<a href="https://aws.amazon.com/jp/blogs/psa/2023-japan-aws-jr-champions/">2023</a><br />
+<b>Google Cloud</b> — PTE：<a href="https://cloud.google.com/blog/ja/topics/partners/partner-top-engineer-2023-award-winners?hl=ja">2023</a>·<a href="https://cloud.google.com/blog/ja/topics/partners/partner-top-engineer-2024-award-winners?hl=ja">2024</a>·<a href="https://cloud.google.com/blog/ja/topics/partners/partner-top-engineer-2025-award-winners?hl=ja">2025</a>·<a href="https://cloud.google.com/blog/ja/topics/partners/announcing-the-winners-of-the-google-cloud-partner-top-engineer-2026-award-program?hl=ja">2026</a>&nbsp;|&nbsp;All Certs：<a href="https://cloud.google.com/blog/ja/topics/partners/google-cloud-partner-all-certification-holders-2025?hl=ja">2025</a>&nbsp;|&nbsp;Jagu'e'r：2023·2024(Excellent)·2025(Grand&nbsp;Prize)
 </p>
 
 ## 📝 Latest posts
@@ -83,7 +87,9 @@
 <!-- QIITA-POST-LIST:END -->
 </div>
 
-## 🎤 Talks · [more on Speaker Deck →](https://speakerdeck.com/aoto)
+## 🎤 Talks
+
+**Speaker Deck** · [more →](https://speakerdeck.com/aoto)
 
 <div align="center">
 <a href="https://speakerdeck.com/aoto/powering-reliable-agentic-ai-with-datadog-observability"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-1.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-1-light.png" /><img src="./public/images/talks/talk-1-light.png" width="268" alt="頼れる Agentic AI を支える Datadog のオブザーバビリティ" /></picture></a>
@@ -138,8 +144,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=84&section=footer&color=0:0d1b36,33:09262c,67:0b2820,100:1e1638&animation=twinkling&text=Thanks%20for%20visiting%20%F0%9F%9A%80&fontColor=e6edf3&fontSize=20&fontAlignY=68" />
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&height=84&section=footer&color=0:e8f3ff,33:e5f8f5,67:e6f8ef,100:f1ebff&animation=twinkling&text=Thanks%20for%20visiting%20%F0%9F%9A%80&fontColor=0f172a&fontSize=20&fontAlignY=68" />
-    <img src="https://capsule-render.vercel.app/api?type=waving&height=84&section=footer&color=0:e8f3ff,33:e5f8f5,67:e6f8ef,100:f1ebff&animation=twinkling&text=Thanks%20for%20visiting%20%F0%9F%9A%80&fontColor=0f172a&fontSize=20&fontAlignY=68" alt="Thanks for visiting 🚀" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=92&section=footer&color=0%3A0e2a5c%2C33%3A093b42%2C67%3A0b3b2d%2C100%3A2a1a52&animation=twinkling&text=Thanks%20for%20visiting%20%F0%9F%9A%80&fontColor=e6edf3&fontSize=20&fontAlignY=66" />
+    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&height=92&section=footer&color=0%3Adbeeff%2C33%3Ad6f5f0%2C67%3Ad7f7e6%2C100%3Aeae0ff&animation=twinkling&text=Thanks%20for%20visiting%20%F0%9F%9A%80&fontColor=0f172a&fontSize=20&fontAlignY=66" />
+    <img src="https://capsule-render.vercel.app/api?type=waving&height=92&section=footer&color=0%3Adbeeff%2C33%3Ad6f5f0%2C67%3Ad7f7e6%2C100%3Aeae0ff&animation=twinkling&text=Thanks%20for%20visiting%20%F0%9F%9A%80&fontColor=0f172a&fontSize=20&fontAlignY=66" alt="Thanks for visiting 🚀" />
   </picture>
 </p>
