@@ -103,13 +103,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/cursor-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/cursor.svg" />
-    <img src="./public/images/tech/cursor.svg" width="118" height="28" alt="Cursor" />
+    <img src="./public/images/tech/cursor.svg" width="118" height="28" align="middle" alt="Cursor" />
   </picture>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/grok-build-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/grok-build.svg" />
-    <img src="./public/images/tech/grok-build.svg" width="168" height="28" alt="Grok Build" />
+    <img src="./public/images/tech/grok-build.svg" width="168" height="28" align="middle" alt="Grok Build" />
   </picture>
 </p>
 
