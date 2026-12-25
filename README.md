@@ -39,11 +39,27 @@
 - Advanced knowledge of Observability, SRE, DevOps, Platform Engineering and tools of them.
 - Expert skills of public clouds (30+ Cloud Certs)
 
+## 📊 Stats & Activity
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/images/badges/github-contrib-stats.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/images/badges/github-contrib-stats-light.svg" />
+    <img src="./public/images/badges/github-contrib-stats-light.svg" width="760" alt="AoTo0330 GitHub contributions" />
+  </picture>
+  <br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-act-graph.rodriaum.com/graph?username=AoTo0330&bg_color=0d1628&color=8b949e&line=1cc3b0&point=a97efe&area=true&area_color=2a92fe&title_color=5ca9fe&hide_border=true&height=230&radius=8" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-act-graph.rodriaum.com/graph?username=AoTo0330&bg_color=f4f8fd&color=57606a&line=009886&point=9159fe&area=true&area_color=1084fe&title_color=0b62c2&hide_border=true&height=230&radius=8" />
+    <img src="https://github-act-graph.rodriaum.com/graph?username=AoTo0330&bg_color=f4f8fd&color=57606a&line=009886&point=9159fe&area=true&area_color=1084fe&title_color=0b62c2&hide_border=true&height=230&radius=8" width="760" alt="AoTo0330 GitHub activity graph" />
+  </picture>
+</div>
+
 ## 🏆 Awards & Recognitions
 
 <div align="center">
 <a href="https://aws.amazon.com/jp/developer/community/community-builders/community-builders-directory/?cb-cards.q=kento%2Bkimura"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/awards/aws-community-builder.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/awards/aws-community-builder-light.png" /><img src="./public/images/awards/aws-community-builder-light.png" width="134" alt="AWS Community Builder - Cloud Operations, 2024～現在" /></picture></a>
-<a href="https://aws.amazon.com/jp/blogs/psa/2025-japan-all-aws-certifications-engineers/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/awards/aws-allcerts.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/awards/aws-allcerts-light.png" /><img src="./public/images/awards/aws-allcerts-light.png" width="134" alt="All Certifications Engineer, 2022–2025" /></picture></a>
+<a href="https://aws.amazon.com/jp/blogs/psa/2026-japan-all-aws-certifications-engineers/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/awards/aws-allcerts.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/awards/aws-allcerts-light.png" /><img src="./public/images/awards/aws-allcerts-light.png" width="134" alt="All Certifications Engineer, 2022–2026" /></picture></a>
 <a href="https://aws.amazon.com/jp/blogs/psa/2023-japan-aws-jr-champions/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/awards/aws-jr-champion-2023.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/awards/aws-jr-champion-2023-light.png" /><img src="./public/images/awards/aws-jr-champion-2023-light.png" width="134" alt="2023 Japan AWS Jr. Champion" /></picture></a>
 <a href="https://cloud.google.com/blog/ja/topics/partners/announcing-the-winners-of-the-google-cloud-partner-top-engineer-2026-award-program?hl=ja"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/awards/gcp-pte.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/awards/gcp-pte-light.png" /><img src="./public/images/awards/gcp-pte-light.png" width="134" alt="Partner Top Engineer, 2023–2026" /></picture></a>
 <a href="https://cloud.google.com/blog/ja/topics/partners/google-cloud-partner-all-certification-holders-2025?hl=ja"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/awards/gcp-all-cert-holders-2025.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/awards/gcp-all-cert-holders-2025-light.png" /><img src="./public/images/awards/gcp-all-cert-holders-2025-light.png" width="134" alt="Google Cloud Partner All Certification Holders 2025" /></picture></a>
@@ -51,8 +67,60 @@
 </div>
 
 <p align="center">
-<b>AWS</b> — Community Builder：<a href="https://aws.amazon.com/jp/developer/community/community-builders/community-builders-directory/?cb-cards.q=kento%2Bkimura">2024～現在</a>&nbsp;|&nbsp;All Certs：<a href="https://aws.amazon.com/jp/blogs/psa/2022-apn-all-aws-certifications-engineers/">2022</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2023-japan-aws-all-certifications-engineers/">2023</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2024-japan-aws-all-certifications-engineers/">2024</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2025-japan-all-aws-certifications-engineers/">2025</a>&nbsp;|&nbsp;Jr. Champion：<a href="https://aws.amazon.com/jp/blogs/psa/2023-japan-aws-jr-champions/">2023</a><br />
+<sub>
+<b>AWS</b> — Community Builder：<a href="https://aws.amazon.com/jp/developer/community/community-builders/community-builders-directory/?cb-cards.q=kento%2Bkimura">2024～現在</a>&nbsp;|&nbsp;All Certs：<a href="https://aws.amazon.com/jp/blogs/psa/2022-apn-all-aws-certifications-engineers/">2022</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2023-japan-aws-all-certifications-engineers/">2023</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2024-japan-aws-all-certifications-engineers/">2024</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2025-japan-all-aws-certifications-engineers/">2025</a>·<a href="https://aws.amazon.com/jp/blogs/psa/2026-japan-all-aws-certifications-engineers/">2026</a>&nbsp;|&nbsp;Jr. Champion：<a href="https://aws.amazon.com/jp/blogs/psa/2023-japan-aws-jr-champions/">2023</a><br />
 <b>Google Cloud</b> — PTE：<a href="https://cloud.google.com/blog/ja/topics/partners/partner-top-engineer-2023-award-winners?hl=ja">2023</a>·<a href="https://cloud.google.com/blog/ja/topics/partners/partner-top-engineer-2024-award-winners?hl=ja">2024</a>·<a href="https://cloud.google.com/blog/ja/topics/partners/partner-top-engineer-2025-award-winners?hl=ja">2025</a>·<a href="https://cloud.google.com/blog/ja/topics/partners/announcing-the-winners-of-the-google-cloud-partner-top-engineer-2026-award-program?hl=ja">2026</a>&nbsp;|&nbsp;All Certs：<a href="https://cloud.google.com/blog/ja/topics/partners/google-cloud-partner-all-certification-holders-2025?hl=ja">2025</a>&nbsp;|&nbsp;Jagu'e'r：2023·2024(Excellent)·2025(Grand&nbsp;Prize)
+</sub>
+</p>
+
+## 🛠️ Tech stack
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/aws-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/aws.png" />
+    <img src="./public/images/tech/aws.png" width="40" height="40" alt="AWS" />
+  </picture>
+  &nbsp;
+  <img src="./public/images/tech/google-cloud.png" width="40" height="40" alt="Google Cloud" />
+  &nbsp;
+  <img src="./public/images/tech/kubernetes.svg" width="40" height="40" alt="Kubernetes" />
+  &nbsp;
+  <img src="./public/images/tech/opentelemetry.svg" width="40" height="40" alt="OpenTelemetry" />
+  &nbsp;
+  <img src="./public/images/tech/cloud-run.svg" width="40" height="40" alt="Cloud Run" />
+  &nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/datadog-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/datadog.svg" />
+    <img src="./public/images/tech/datadog.svg" width="40" height="40" alt="Datadog" />
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Grok Bot</strong>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/cursor-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/cursor.svg" />
+    <img src="./public/images/tech/cursor.svg" width="118" height="28" alt="Cursor" />
+  </picture>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/grok-build-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/grok-build.svg" />
+    <img src="./public/images/tech/grok-build.svg" width="168" height="28" alt="Grok Build" />
+  </picture>
+</p>
+
+## 🐍 Contribution snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AoTo0330/AoTo0330/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AoTo0330/AoTo0330/output/github-contribution-grid-snake.svg" />
+    <img src="https://raw.githubusercontent.com/AoTo0330/AoTo0330/output/github-contribution-grid-snake.svg" width="760" alt="GitHub contribution snake animation" />
+  </picture>
 </p>
 
 ## 📝 Latest posts
@@ -96,51 +164,6 @@
 <a href="https://speakerdeck.com/aoto/building-ai-agents-with-ai-agents-by-google-cloud"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-2.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-2-light.png" /><img src="./public/images/talks/talk-2-light.png" width="268" alt="AI エージェントで AI エージェントを作る！Google Cloudが実現するフルスタックな AI 開発エコシステム" /></picture></a>
 <a href="https://speakerdeck.com/aoto/beyond-the-field-barriers-instrumentation-injection-and-the-future-of-observability"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-3.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-3-light.png" /><img src="./public/images/talks/talk-3-light.png" width="268" alt="現場の壁を乗り越えて、「計装注入」が拓く オブザーバビリティ" /></picture></a>
 </div>
-
-## 🛠️ Tech stack
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/aws-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/aws.png" />
-    <img src="./public/images/tech/aws.png" width="40" height="40" alt="AWS" />
-  </picture>
-  <img src="./public/images/tech/google-cloud.png" width="40" height="40" alt="Google Cloud" />
-  <img src="./public/images/tech/kubernetes.svg" width="40" height="40" alt="Kubernetes" />
-  <img src="./public/images/tech/opentelemetry.svg" width="40" height="40" alt="OpenTelemetry" />
-  <img src="./public/images/tech/cloud-run.svg" width="40" height="40" alt="Cloud Run" />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/datadog-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/datadog.svg" />
-    <img src="./public/images/tech/datadog.svg" width="40" height="40" alt="Datadog" />
-  </picture>
-</p>
-
-## 📊 Stats & Activity
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./public/images/badges/github-contrib-stats.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./public/images/badges/github-contrib-stats-light.svg" />
-    <img src="./public/images/badges/github-contrib-stats-light.svg" width="640" alt="AoTo0330 GitHub contributions" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-act-graph.rodriaum.com/graph?username=AoTo0330&bg_color=0d1424&color=8b949e&line=1cc3b0&point=a97efe&area=true&area_color=2a92fe&title_color=459ffe&hide_border=true" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-act-graph.rodriaum.com/graph?username=AoTo0330&bg_color=f6f8fa&color=57606a&line=009886&point=9159fe&area=true&area_color=1084fe&title_color=0b62c2&hide_border=true" />
-    <img src="https://github-act-graph.rodriaum.com/graph?username=AoTo0330&bg_color=f6f8fa&color=57606a&line=009886&point=9159fe&area=true&area_color=1084fe&title_color=0b62c2&hide_border=true" width="760" alt="AoTo0330 GitHub activity graph" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AoTo0330/AoTo0330/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AoTo0330/AoTo0330/output/github-contribution-grid-snake.svg" />
-    <img src="https://raw.githubusercontent.com/AoTo0330/AoTo0330/output/github-contribution-grid-snake.svg" width="760" alt="GitHub contribution snake animation" />
-  </picture>
-</p>
 
 <p align="center">
   <picture>

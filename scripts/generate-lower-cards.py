@@ -44,24 +44,24 @@ CJK_INDEX = 0
 CJK_REG_INDEX = 0
 
 # 2x PNG. README displays all 6 awards in one compact row at width="134".
-PLAQUE_W, PLAQUE_H = 276, 188
+PLAQUE_W, PLAQUE_H = 276, 224
 PLAQUE_DISPLAY_W = 134
 # Compact link cards: 268 x 74 CSS px (rendered at 2x = 536 x 148).
 CARD_W, CARD_H = 268, 74
-LOGO_MAX_W = 190
+LOGO_MAX_W = 186
 LOGO_MAX_H_WIDE = 62
-LOGO_MAX_H_SQUARE = 72
-LOGO_TOP = 20
-PTE_LOGO_BOTTOM = 134
-PTE_LOGO_MAX_W = 228
-NAME_Y_ONE = 104
-NAME_Y_TWO = (92, 116)
-YEAR_Y = 148
-NAME_SIZE = 21
+LOGO_MAX_H_SQUARE = 68
+LOGO_TOP = 26
+PTE_LOGO_BOTTOM = 156
+PTE_LOGO_MAX_W = 216
+NAME_Y_ONE = 136
+NAME_Y_TWO = (122, 148)
+YEAR_Y = 184
+NAME_SIZE = 20
 YEAR_SIZE = 19
 FRAME_BOX = (4, 4, PLAQUE_W - 5, PLAQUE_H - 5)
 FRAME_RX = 16
-FRAME_STROKE = 2
+FRAME_STROKE = 3
 CB_YEARS = "2024\uFF5E現在"
 AWS_LOCKUP = TECH / "aws-lockup.svg"
 GCP_2026 = TECH / "google-cloud-2026.png"
@@ -69,10 +69,14 @@ GCP_2026 = TECH / "google-cloud-2026.png"
 
 @dataclass(frozen=True)
 class Accent:
-    bar_hex: str
-    bar_rgb: tuple[int, int, int]
+    accent_hex: str
+    accent_rgb: tuple[int, int, int]
     ink_hex: str
     ink_rgb: tuple[int, int, int]
+    bg_hex: str
+    bg_rgba: tuple[int, int, int, int]
+    border_hex: str
+    border_rgba: tuple[int, int, int, int]
 
 
 @dataclass(frozen=True)
@@ -108,10 +112,22 @@ DARK = Theme(
     title_hex="#E6EDF3",
     aws_wordmark="#FFFFFF",
     cb_logo_rgb=(230, 237, 243),
-    blue=Accent("#2A92FE", (42, 146, 254), "#80BEFE", (128, 190, 254)),
-    teal=Accent("#1CC3B0", (28, 195, 176), "#78DBD0", (120, 219, 208)),
-    green=Accent("#00C972", (0, 201, 114), "#78E2B4", (120, 226, 180)),
-    purple=Accent("#A97EFE", (169, 126, 254), "#C5A7FE", (197, 167, 254)),
+    blue=Accent(
+        "#2A92FE", (42, 146, 254), "#80BEFE", (128, 190, 254),
+        "#0D1A30", (13, 26, 48, 255), "#1E4B85", (30, 75, 133, 255),
+    ),
+    teal=Accent(
+        "#1CC3B0", (28, 195, 176), "#78DBD0", (120, 219, 208),
+        "#0B2026", (11, 32, 38, 255), "#165C56", (22, 92, 86, 255),
+    ),
+    green=Accent(
+        "#00C972", (0, 201, 114), "#78E2B4", (120, 226, 180),
+        "#0B211A", (11, 33, 26, 255), "#155C3E", (21, 92, 62, 255),
+    ),
+    purple=Accent(
+        "#A97EFE", (169, 126, 254), "#C5A7FE", (197, 167, 254),
+        "#17132E", (23, 19, 46, 255), "#4A3487", (74, 52, 135, 255),
+    ),
 )
 LIGHT = Theme(
     suffix="-light",
@@ -126,10 +142,22 @@ LIGHT = Theme(
     title_hex="#0F172A",
     aws_wordmark="#252F3E",
     cb_logo_rgb=(15, 23, 42),
-    blue=Accent("#1084FE", (16, 132, 254), "#0B62C2", (11, 98, 194)),
-    teal=Accent("#009886", (0, 152, 134), "#00796B", (0, 121, 107)),
-    green=Accent("#009B58", (0, 155, 88), "#007A45", (0, 122, 69)),
-    purple=Accent("#9159FE", (145, 89, 254), "#6B38D4", (107, 56, 212)),
+    blue=Accent(
+        "#1084FE", (16, 132, 254), "#0B62C2", (11, 98, 194),
+        "#EFF6FF", (239, 246, 255, 255), "#9AC5FA", (154, 197, 250, 255),
+    ),
+    teal=Accent(
+        "#009886", (0, 152, 134), "#00796B", (0, 121, 107),
+        "#EEFAF8", (238, 250, 248, 255), "#8ADBD0", (138, 219, 208, 255),
+    ),
+    green=Accent(
+        "#009B58", (0, 155, 88), "#007A45", (0, 122, 69),
+        "#EEFAF3", (238, 250, 243, 255), "#8ADBAE", (138, 219, 174, 255),
+    ),
+    purple=Accent(
+        "#9159FE", (145, 89, 254), "#6B38D4", (107, 56, 212),
+        "#F5F1FF", (245, 241, 255, 255), "#C3ABFD", (195, 171, 253, 255),
+    ),
 )
 
 
@@ -225,15 +253,9 @@ def draw_frame_shell(draw: ImageDraw.ImageDraw, theme: Theme, accent: Accent) ->
         draw,
         FRAME_BOX,
         FRAME_RX,
-        fill=theme.fill,
-        outline=theme.border,
+        fill=accent.bg_rgba,
+        outline=accent.border_rgba,
         width=FRAME_STROKE,
-    )
-    rounded_rect(
-        draw,
-        (24, 9, PLAQUE_W - 25, 14),
-        3,
-        fill=(*accent.bar_rgb, 255),
     )
 
 
@@ -276,9 +298,9 @@ def write_plaque_png(
         if not names:
             logo_bottom = PTE_LOGO_BOTTOM
         elif len(names) == 1:
-            logo_bottom = NAME_Y_ONE - 8
+            logo_bottom = NAME_Y_ONE - 20
         else:
-            logo_bottom = NAME_Y_TWO[0] - 8
+            logo_bottom = NAME_Y_TWO[0] - 20
     max_h = min(logo_max_h, max(1, logo_bottom - logo_top))
     fitted = fit_contain(logo, logo_max_w, max_h)
     band_y = logo_top + (logo_bottom - logo_top - fitted.height) // 2
@@ -326,7 +348,7 @@ def write_aws_allcerts(theme: Theme) -> None:
         themed(AWARDS / "aws-allcerts.png", theme),
         raster_aws(theme.aws_wordmark),
         ["All Certifications", "Engineer"],
-        "2022–2025",
+        "2022–2026",
         theme,
         theme.teal,
         logo_max_h=LOGO_MAX_H_WIDE,
@@ -353,7 +375,7 @@ def write_pte(theme: Theme) -> None:
         "2023–2026",
         theme,
         theme.green,
-        logo_max_h=PTE_LOGO_BOTTOM - LOGO_TOP,
+        logo_max_h=116,
         logo_max_w=PTE_LOGO_MAX_W,
         logo_top=LOGO_TOP,
         logo_bottom=PTE_LOGO_BOTTOM,
@@ -429,12 +451,12 @@ def talk_glyph(color: str) -> str:
 
 
 def write_post_icon(filename: str, label: str, glyph_fn, accent_key: str, theme: Theme) -> None:
-    color = accent_of(theme, accent_key).bar_hex
+    color = accent_of(theme, accent_key).accent_hex
     themed(POSTS / filename, theme).write_text(icon_svg_doc(label, glyph_fn(color), 32))
 
 
 def write_talk_icon(theme: Theme) -> None:
-    color = theme.purple.bar_hex
+    color = theme.purple.accent_hex
     themed(TALKS / "mic.svg", theme).write_text(icon_svg_doc("Speaker Deck", talk_glyph(color), 32))
 
 
@@ -442,12 +464,11 @@ def write_generic_ogp(path: Path, site: str, glyph_fn, accent_key: str, theme: T
     accent = accent_of(theme, accent_key)
     inner = (
         f'<rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="8" '
-        f'fill="{theme.fill_hex}" stroke="{theme.border_hex}" stroke-width="1"/>'
-        f'<rect x="6" y="8" width="3.5" height="{CARD_H - 16}" rx="1.75" fill="{accent.bar_hex}"/>'
-        f'<g transform="translate(15,8) scale(0.5)">{glyph_fn(accent.bar_hex)}</g>'
-        f'<text x="35" y="20" fill="{accent.ink_hex}" font-size="11" font-weight="700" '
+        f'fill="{accent.bg_hex}" stroke="{accent.border_hex}" stroke-width="1.25"/>'
+        f'<g transform="translate(11,8) scale(0.5)">{glyph_fn(accent.accent_hex)}</g>'
+        f'<text x="31" y="20" fill="{accent.ink_hex}" font-size="11" font-weight="700" '
         f'font-family="{FONT}">{html.escape(site)}</text>'
-        f'<text x="18" y="49" fill="{theme.title_hex}" font-size="12.5" font-weight="600" '
+        f'<text x="14" y="49" fill="{theme.title_hex}" font-size="12.5" font-weight="600" '
         f'font-family="{FONT}">Latest post</text>'
     )
     svg = (
@@ -503,26 +524,21 @@ def render_ogp_png(
     draw.rounded_rectangle(
         [2, 2, width - 3, height - 3],
         radius=16,
-        fill=theme.fill,
-        outline=theme.border,
-        width=2,
-    )
-    draw.rounded_rectangle(
-        [12, 16, 19, height - 16],
-        radius=4,
-        fill=(*accent.bar_rgb, 255),
+        fill=accent.bg_rgba,
+        outline=accent.border_rgba,
+        width=3,
     )
     icon_png = cairosvg.svg2png(url=str(icon_svg), output_width=30, output_height=30)
     icon = Image.open(BytesIO(icon_png)).convert("RGBA")
-    img.alpha_composite(icon, (32, 16))
+    img.alpha_composite(icon, (22, 16))
     site_font = ImageFont.truetype(CJK_FONT, 20, index=CJK_INDEX)
     title_font = ImageFont.truetype(CJK_REG_FONT, 24, index=CJK_REG_INDEX)
-    draw.text((70, 31), site, fill=(*accent.ink_rgb, 255), font=site_font, anchor="lm")
-    draw.text((width - 24, 31), "↗", fill=theme.site_text, font=site_font, anchor="rm")
-    lines = wrap_title(title, title_font, width - 58, max_lines=2)
+    draw.text((60, 31), site, fill=(*accent.ink_rgb, 255), font=site_font, anchor="lm")
+    draw.text((width - 22, 31), "↗", fill=theme.site_text, font=site_font, anchor="rm")
+    lines = wrap_title(title, title_font, width - 48, max_lines=2)
     y = 74 if len(lines) == 1 else 58
     for line in lines:
-        draw.text((34, y), line, fill=theme.title_text, font=title_font)
+        draw.text((24, y), line, fill=theme.title_text, font=title_font)
         y += 35
     img.save(out, "PNG", optimize=True)
 
