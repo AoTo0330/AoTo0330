@@ -35,8 +35,8 @@
 
 ## ⚡ Specialization & Expertise
 
-- 4+ years of pre-sales engineering experience in Public Cloud services and Cloud Native technologies.
-- Advanced knowledge of Observability, SRE, DevOps, Platform Engineering and tools of them.
+- 4+ years of pre-sales engineering experience in Public Cloud services, Cloud Native technologies, AI Engineering, AI Coding, Agent Observability and AgentOps.
+- Advanced knowledge of Observability, SRE, DevOps, Platform Engineering, AI Engineering, AI Coding, Agent Observability, AgentOps and tools of them.
 - Expert skills of public clouds (30+ Cloud Certs)
 
 ## 📊 Stats & Activity
@@ -103,9 +103,9 @@
   </picture>
   &nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/cursor-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/cursor.svg" />
-    <img src="./public/images/tech/cursor.svg" width="35" height="40" alt="Cursor / Grok Build" />
+    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/grok-build-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/grok-build.svg" />
+    <img src="./public/images/tech/grok-build.svg" width="35" height="40" alt="Cursor / Grok Build" />
   </picture>
 </p>
 
@@ -121,7 +121,7 @@
 
 ## 📝 Latest posts
 
-**AoToLog** · [more →](https://www.aotolog.com/)
+<a href="https://www.aotolog.com/"><img src="./public/images/logo/favicon.svg" width="28" height="28" align="absmiddle" alt="AoToLog" /></a> <b>AoToLog</b>
 
 <div align="center">
 <!-- AOTOLOG-POST-LIST:START -->
@@ -131,7 +131,7 @@
 <!-- AOTOLOG-POST-LIST:END -->
 </div>
 
-**Zenn** · [more →](https://zenn.dev/aotolog)
+<a href="https://zenn.dev/aotolog"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/icon-zenn.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/icon-zenn-light.svg" /><img src="./public/images/posts/icon-zenn-light.svg" width="28" height="28" align="absmiddle" alt="Zenn" /></picture></a> <b>Zenn</b>
 
 <div align="center">
 <!-- ZENN-POST-LIST:START -->
@@ -141,7 +141,7 @@
 <!-- ZENN-POST-LIST:END -->
 </div>
 
-**Qiita** · [more →](https://qiita.com/aoto0330)
+<a href="https://qiita.com/aoto0330"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/icon-qiita.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/icon-qiita-light.svg" /><img src="./public/images/posts/icon-qiita-light.svg" width="28" height="28" align="absmiddle" alt="Qiita" /></picture></a> <b>Qiita</b>
 
 <div align="center">
 <!-- QIITA-POST-LIST:START -->
@@ -153,7 +153,7 @@
 
 ## 🎤 Talks
 
-**Speaker Deck** · [more →](https://speakerdeck.com/aoto)
+<a href="https://speakerdeck.com/aoto"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/icon-speakerdeck.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/icon-speakerdeck-light.svg" /><img src="./public/images/talks/icon-speakerdeck-light.svg" width="28" height="28" align="absmiddle" alt="Speaker Deck" /></picture></a> <b>Speaker Deck</b>
 
 <div align="center">
 <a href="https://speakerdeck.com/aoto/powering-reliable-agentic-ai-with-datadog-observability"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-1.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-1-light.png" /><img src="./public/images/talks/talk-1-light.png" width="268" alt="頼れる Agentic AI を支える Datadog のオブザーバビリティ" /></picture></a>
