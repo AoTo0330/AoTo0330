@@ -121,7 +121,7 @@
 
 ## 📝 Latest posts
 
-<a href="https://www.aotolog.com/"><img src="./public/images/logo/favicon.svg" width="28" height="28" align="absmiddle" alt="" /> <b>AoToLog</b></a> — Cloud, observability, and community from Tokyo, Japan.
+<a href="https://www.aotolog.com/"><img src="./public/images/logo/favicon.svg" width="28" height="28" align="absmiddle" alt="AoToLog" /></a> <a href="https://www.aotolog.com/"><b>AoToLog</b></a> — Cloud, observability, and community from Tokyo, Japan.
 
 <a href="https://zenn.dev/aotolog"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/icon-zenn.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/icon-zenn-light.svg" /><img src="./public/images/posts/icon-zenn-light.svg" width="28" height="28" align="absmiddle" alt="Zenn" /></picture></a> <b>Zenn</b>
 
