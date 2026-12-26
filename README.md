@@ -95,21 +95,17 @@
     <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/datadog.svg" />
     <img src="./public/images/tech/datadog.svg" width="40" height="40" alt="Datadog" />
   </picture>
-</p>
-
-<p align="center">
-  <strong>Grok Bot</strong>
-  &nbsp;&nbsp;&nbsp;&nbsp;
+  &nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/grok-bot-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/grok-bot.svg" />
+    <img src="./public/images/tech/grok-bot.svg" width="40" height="40" alt="Grok Bot" />
+  </picture>
+  &nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/cursor-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/cursor.svg" />
-    <img src="./public/images/tech/cursor.svg" width="118" height="28" align="absmiddle" alt="Cursor" />
-  </picture>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./public/images/tech/grok-build-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./public/images/tech/grok-build.svg" />
-    <img src="./public/images/tech/grok-build.svg" width="168" height="28" align="absmiddle" alt="Grok Build" />
+    <img src="./public/images/tech/cursor.svg" width="35" height="40" alt="Cursor / Grok Build" />
   </picture>
 </p>
 
