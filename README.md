@@ -121,15 +121,7 @@
 
 ## 📝 Latest posts
 
-<a href="https://www.aotolog.com/"><img src="./public/images/logo/favicon.svg" width="28" height="28" align="absmiddle" alt="AoToLog" /></a> <b>AoToLog</b>
-
-<div align="center">
-<!-- AOTOLOG-POST-LIST:START -->
-<a href="https://zenn.dev/datadog/articles/datadog-traces-stepfunctions"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-1.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-1-light.png" /><img src="./public/images/posts/aotolog-1-light.png" width="268" alt="Datadog が AWS StepFunction をトレースする仕組み" /></picture></a>
-<a href="https://zenn.dev/datadog/articles/send-historical-data"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-2.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-2-light.png" /><img src="./public/images/posts/aotolog-2-light.png" width="268" alt="過去データを Datadog に送信する" /></picture></a>
-<a href="https://speakerdeck.com/aoto/designing-ai-agent-experiences-that-enhance-observability"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-3.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-3-light.png" /><img src="./public/images/posts/aotolog-3-light.png" width="268" alt="オブザーバビリティを高める AI エージェント体験を考える" /></picture></a>
-<!-- AOTOLOG-POST-LIST:END -->
-</div>
+<a href="https://www.aotolog.com/"><img src="./public/images/logo/favicon.svg" width="28" height="28" align="absmiddle" alt="AoToLog" /></a> <a href="https://www.aotolog.com/"><b>AoToLog</b></a> — Cloud, observability, and community from Tokyo, Japan.
 
 <a href="https://zenn.dev/aotolog"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/icon-zenn.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/icon-zenn-light.svg" /><img src="./public/images/posts/icon-zenn-light.svg" width="28" height="28" align="absmiddle" alt="Zenn" /></picture></a> <b>Zenn</b>
 
@@ -156,9 +148,11 @@
 <a href="https://speakerdeck.com/aoto"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/icon-speakerdeck.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/icon-speakerdeck-light.svg" /><img src="./public/images/talks/icon-speakerdeck-light.svg" width="28" height="28" align="absmiddle" alt="Speaker Deck" /></picture></a> <b>Speaker Deck</b>
 
 <div align="center">
-<a href="https://speakerdeck.com/aoto/powering-reliable-agentic-ai-with-datadog-observability"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-1.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-1-light.png" /><img src="./public/images/talks/talk-1-light.png" width="268" alt="頼れる Agentic AI を支える Datadog のオブザーバビリティ" /></picture></a>
-<a href="https://speakerdeck.com/aoto/building-ai-agents-with-ai-agents-by-google-cloud"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-2.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-2-light.png" /><img src="./public/images/talks/talk-2-light.png" width="268" alt="AI エージェントで AI エージェントを作る！Google Cloudが実現するフルスタックな AI 開発エコシステム" /></picture></a>
-<a href="https://speakerdeck.com/aoto/beyond-the-field-barriers-instrumentation-injection-and-the-future-of-observability"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-3.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-3-light.png" /><img src="./public/images/talks/talk-3-light.png" width="268" alt="現場の壁を乗り越えて、「計装注入」が拓く オブザーバビリティ" /></picture></a>
+<!-- TALKS-LIST:START -->
+<a href="https://speakerdeck.com/aoto/designing-ai-agent-experiences-that-enhance-observability"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-1.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-1-light.png" /><img src="./public/images/talks/talk-1-light.png" width="268" alt="オブザーバビリティを高める AI エージェント体験を考える" /></picture></a>
+<a href="https://speakerdeck.com/aoto/the-history-of-compose-spec-and-cloud-run-support"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-2.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-2-light.png" /><img src="./public/images/talks/talk-2-light.png" width="268" alt="Compose Spec の変遷と Cloud Run のイマ" /></picture></a>
+<a href="https://speakerdeck.com/aoto/designing-reliability-for-ai-agents-that-deliver-continuous-value"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/talks/talk-3.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/talks/talk-3-light.png" /><img src="./public/images/talks/talk-3-light.png" width="268" alt="作りっぱなしで終わらせない！ 価値を出し続ける AI エージェントのための「信頼性」設計" /></picture></a>
+<!-- TALKS-LIST:END -->
 </div>
 
 <p align="center">
