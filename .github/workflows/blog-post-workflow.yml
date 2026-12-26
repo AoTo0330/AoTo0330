@@ -32,7 +32,7 @@ jobs:
           skip_commit: true
           enable_keepalive: false
           tag_post_pre_newline: true
-          template: '<a href="$url"><img src="./public/images/posts/card-aotolog.svg" width="260" alt="$title" /></a>'
+          template: '<a href="$url"><img src="./public/images/posts/card-aotolog.svg" width="268" alt="$title" /></a>'
       - name: Pull in Zenn posts
         uses: gautamkrishnar/blog-post-workflow@1.9.7
         with:
@@ -42,7 +42,7 @@ jobs:
           skip_commit: true
           enable_keepalive: false
           tag_post_pre_newline: true
-          template: '<a href="$url"><img src="./public/images/posts/card-zenn.svg" width="260" alt="$title" /></a>'
+          template: '<a href="$url"><img src="./public/images/posts/card-zenn.svg" width="268" alt="$title" /></a>'
       - name: Pull in Qiita posts
         uses: gautamkrishnar/blog-post-workflow@1.9.7
         with:
@@ -52,7 +52,7 @@ jobs:
           skip_commit: true
           enable_keepalive: false
           tag_post_pre_newline: true
-          template: '<a href="$url"><img src="./public/images/posts/card-qiita.svg" width="260" alt="$title" /></a>'
+          template: '<a href="$url"><img src="./public/images/posts/card-qiita.svg" width="268" alt="$title" /></a>'
       - name: Render OGP post cards from marker titles
         run: python3 scripts/generate-lower-cards.py
       - name: Commit updated posts
