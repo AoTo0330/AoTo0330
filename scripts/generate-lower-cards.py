@@ -10,7 +10,11 @@ from __future__ import annotations
 
 import html
 import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
 from io import BytesIO
 from pathlib import Path
 
@@ -24,6 +28,9 @@ POSTS = ROOT / "public" / "images" / "posts"
 TALKS = ROOT / "public" / "images" / "talks"
 TECH = ROOT / "public" / "images" / "tech"
 README = ROOT / "README.md"
+SPEAKERDECK_FEED = "https://speakerdeck.com/aoto.rss"
+TALKS_TAG = "TALKS-LIST"
+TALKS_COUNT = 3
 
 FONT = "'Segoe UI', Verdana, DejaVu Sans, sans-serif"
 BOLD_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -431,15 +438,6 @@ def qiita_glyph(color: str) -> str:
     )
 
 
-def aotolog_glyph(color: str) -> str:
-    return (
-        f'<g transform="translate(5,3)" fill="none" stroke="{color}" stroke-width="2.1" stroke-linecap="round">'
-        '<rect x="2" y="1" width="18" height="24" rx="3"/>'
-        '<path d="M6.5 8h9M6.5 13h9M6.5 18h5.5"/>'
-        "</g>"
-    )
-
-
 def talk_glyph(color: str) -> str:
     return (
         f'<g transform="translate(2,3)" fill="none" stroke="{color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'
@@ -556,28 +554,6 @@ def render_ogp_png(
 
 
 POST_SEED = {
-    "AOTOLOG-POST-LIST": (
-        "AoToLog",
-        POSTS / "icon-aotolog.svg",
-        POSTS / "card-aotolog.svg",
-        [
-            (
-                "https://speakerdeck.com/aoto/designing-ai-agent-experiences-that-enhance-observability",
-                "オブザーバビリティを高める AI エージェント体験を考える",
-            ),
-            (
-                "https://www.datadoghq.com/ja/blog/datadog-live-tokyo-2026-recap-agent-observability/",
-                "Looking Back at Datadog Live Tokyo 2026 Fireside Chat「AI エージェントを見守る技術 ― 現場から考える Agent Observability」開催レポート",
-            ),
-            (
-                "https://www.datadoghq.com/ja/blog/datadog-live-tokyo-2025-observability-practices-panel/",
-                "Looking Back at Datadog Live Tokyo 2025「現場で活きる！Datadog によるオブザーバビリティ実践のリアル」パネルディスカッション開催レポート",
-            ),
-        ],
-        "aotolog",
-        aotolog_glyph,
-        "blue",
-    ),
     "ZENN-POST-LIST": (
         "Zenn",
         POSTS / "icon-zenn.svg",
@@ -624,20 +600,32 @@ POST_SEED = {
     ),
 }
 
-TALKS_SEED = [
-    (
-        "https://speakerdeck.com/aoto/powering-reliable-agentic-ai-with-datadog-observability",
-        "頼れる Agentic AI を支える Datadog のオブザーバビリティ",
-    ),
-    (
-        "https://speakerdeck.com/aoto/building-ai-agents-with-ai-agents-by-google-cloud",
-        "AI エージェントで AI エージェントを作る！Google Cloudが実現するフルスタックな AI 開発エコシステム",
-    ),
-    (
-        "https://speakerdeck.com/aoto/beyond-the-field-barriers-instrumentation-injection-and-the-future-of-observability",
-        "現場の壁を乗り越えて、「計装注入」が拓く オブザーバビリティ",
-    ),
-]
+
+def talk_title(raw: str) -> str:
+    """Drop the English half of "日本語 / English" deck titles."""
+    title = " ".join(raw.split())
+    head, separator, tail = title.partition(" / ")
+    if separator and re.search(r"[ぁ-んァ-ヶ一-龠]", head) and not re.search(r"[ぁ-んァ-ヶ一-龠]", tail):
+        return head
+    return title
+
+
+def fetch_latest_talks() -> list[tuple[str, str]]:
+    request = urllib.request.Request(SPEAKERDECK_FEED, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        channel = ET.fromstring(response.read())
+    talks = [
+        (
+            parsedate_to_datetime(item.findtext("pubDate", "")),
+            item.findtext("link", "").strip(),
+            talk_title(item.findtext("title", "")),
+        )
+        for item in channel.iter("item")
+    ]
+    if len(talks) < TALKS_COUNT:
+        raise ValueError(f"expected at least {TALKS_COUNT} decks, got {len(talks)}")
+    talks.sort(key=lambda talk: talk[0], reverse=True)
+    return [(url, title) for _, url, title in talks[:TALKS_COUNT]]
 
 
 def parse_marker_items(readme: str, tag: str) -> list[tuple[str, str]]:
@@ -669,11 +657,11 @@ def picture_img(dark_src: str, light_src: str, alt: str, width: int | None = Non
     )
 
 
-def marker_html(prefix: str, items: list[tuple[str, str]]) -> str:
+def marker_html(folder: str, prefix: str, items: list[tuple[str, str]]) -> str:
     parts = []
     for index, (url, title) in enumerate(items, start=1):
-        dark = f"./public/images/posts/{prefix}-{index}.png"
-        light = f"./public/images/posts/{prefix}-{index}-light.png"
+        dark = f"./public/images/{folder}/{prefix}-{index}.png"
+        light = f"./public/images/{folder}/{prefix}-{index}-light.png"
         alt = html.escape(title, quote=True)
         parts.append(
             f'<a href="{html.escape(url, quote=True)}">'
@@ -684,14 +672,14 @@ def marker_html(prefix: str, items: list[tuple[str, str]]) -> str:
 
 def replace_marker(readme: str, tag: str, inner: str) -> str:
     pattern = rf"(<!-- {re.escape(tag)}:START -->)(.*?)(<!-- {re.escape(tag)}:END -->)"
-    return re.sub(pattern, rf"\1\n{inner}\n\3", readme, count=1, flags=re.S)
+    return re.sub(pattern, lambda m: f"{m[1]}\n{inner}\n{m[3]}", readme, count=1, flags=re.S)
 
 
 def write_post_and_talk_cards() -> None:
     readme = README.read_text() if README.exists() else ""
     for tag, (site, icon, generic, seed, prefix, glyph_fn, accent_key) in POST_SEED.items():
         items = parse_marker_items(readme, tag) or seed
-        if items and items[0][1] in {"", "AoToLog post", "Zenn post", "Qiita post"}:
+        if items and items[0][1] in {"", "Zenn post", "Qiita post"}:
             by_url = {url: title for url, title in seed}
             items = [(url, by_url.get(url, title or site)) for url, title in items]
         for theme in (DARK, LIGHT):
@@ -708,11 +696,17 @@ def write_post_and_talk_cards() -> None:
                     theme,
                 )
         if README.exists() and f"<!-- {tag}:START -->" in readme:
-            readme = replace_marker(readme, tag, marker_html(prefix, items))
+            readme = replace_marker(readme, tag, marker_html("posts", prefix, items))
 
+    try:
+        talks = fetch_latest_talks()
+    except (OSError, ET.ParseError, TypeError, ValueError) as error:
+        # A Speaker Deck outage must not block the post cards; keep the current decks.
+        print(f"::warning::Speaker Deck feed unavailable, keeping current talks: {error}", file=sys.stderr)
+        talks = parse_marker_items(readme, TALKS_TAG)
     for theme in (DARK, LIGHT):
         write_generic_ogp(themed(TALKS / "card-talk.svg", theme), "Speaker Deck", talk_glyph, "purple", theme)
-        for index, (url, title) in enumerate(TALKS_SEED, start=1):
+        for index, (_, title) in enumerate(talks, start=1):
             render_ogp_png(
                 themed(TALKS / f"talk-{index}.png", theme),
                 "Speaker Deck",
@@ -721,6 +715,8 @@ def write_post_and_talk_cards() -> None:
                 theme.purple,
                 theme,
             )
+    if talks:
+        readme = replace_marker(readme, TALKS_TAG, marker_html("talks", "talk", talks))
 
     if README.exists():
         README.write_text(readme)
@@ -753,7 +749,6 @@ def main() -> None:
     write_tech_logos()
     write_award_cards()
     for theme in (DARK, LIGHT):
-        write_post_icon("icon-aotolog.svg", "AoToLog", aotolog_glyph, "blue", theme)
         write_post_icon("icon-zenn.svg", "Zenn", zenn_glyph, "teal", theme)
         write_post_icon("icon-qiita.svg", "Qiita", qiita_glyph, "green", theme)
         write_talk_icon(theme)
