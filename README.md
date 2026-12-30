@@ -39,6 +39,15 @@
 - Advanced knowledge of Observability, SRE, DevOps, Platform Engineering, AI Engineering, AI Coding, Agent Observability, AgentOps and tools of them.
 - Expert skills of public clouds (30+ Cloud Certs)
 
+## 🐶 AoToLog
+
+<div align="center">
+<a href="https://www.aotolog.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-top.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-top-light.png" /><img src="./public/images/posts/aotolog-top-light.png" width="200" alt="AoToLog トップページ" /></picture></a>
+<a href="https://www.aotolog.com/works/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-page-works.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-page-works-light.png" /><img src="./public/images/posts/aotolog-page-works-light.png" width="200" alt="AoToLog Works: Writings, Talks, Notes" /></picture></a>
+<a href="https://www.aotolog.com/person/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-page-person.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-page-person-light.png" /><img src="./public/images/posts/aotolog-page-person-light.png" width="200" alt="AoToLog Person: Bio, Community, Awards" /></picture></a>
+<a href="https://www.aotolog.com/archives/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-page-timeline.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-page-timeline-light.png" /><img src="./public/images/posts/aotolog-page-timeline-light.png" width="200" alt="AoToLog Timeline: Posts, Talks, Awards" /></picture></a>
+</div>
+
 ## 📊 Stats & Activity
 
 <div align="center">
@@ -121,7 +130,15 @@
 
 ## 📝 Latest posts
 
-<a href="https://www.aotolog.com/"><img src="./public/images/logo/favicon.svg" width="28" height="28" align="absmiddle" alt="AoToLog" /></a> <a href="https://www.aotolog.com/"><b>AoToLog</b></a> — Cloud, observability, and community from Tokyo, Japan.
+<a href="https://www.aotolog.com/works/"><img src="./public/images/logo/favicon.svg" width="28" height="28" align="absmiddle" alt="AoToLog Works" /></a> <b>AoToLog Works</b>
+
+<div align="center">
+<!-- AOTOLOG-WORKS-LIST:START -->
+<a href="https://aws-cb.connpass.com/event/403506/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-works-1.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-works-1-light.png" /><img src="./public/images/posts/aotolog-works-1-light.png" width="268" alt="2026年、いまのAWS Community Builders" /></picture></a>
+<a href="https://www.datadoghq.com/ja/blog/datadog-live-tokyo-2026-recap-agent-observability/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-works-2.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-works-2-light.png" /><img src="./public/images/posts/aotolog-works-2-light.png" width="268" alt="「AI エージェントを見守る技術 ― 現場から考える Agent Observability」開催レポート" /></picture></a>
+<a href="https://www.datadoghq.com/ja/blog/datadog-live-tokyo-2025-observability-practices-panel/"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/aotolog-works-3.png" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/aotolog-works-3-light.png" /><img src="./public/images/posts/aotolog-works-3-light.png" width="268" alt="「現場で活きる！Datadog によるオブザーバビリティ実践のリアル」パネルディスカッション開催レポート" /></picture></a>
+<!-- AOTOLOG-WORKS-LIST:END -->
+</div>
 
 <a href="https://zenn.dev/aotolog"><picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/posts/icon-zenn.svg" /><source media="(prefers-color-scheme: light)" srcset="./public/images/posts/icon-zenn-light.svg" /><img src="./public/images/posts/icon-zenn-light.svg" width="28" height="28" align="absmiddle" alt="Zenn" /></picture></a> <b>Zenn</b>
 

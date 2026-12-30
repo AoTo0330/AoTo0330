@@ -19,7 +19,7 @@ from io import BytesIO
 from pathlib import Path
 
 import cairosvg
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = Path("/cursor/stores/self/internal/award-assets")
@@ -31,6 +31,10 @@ README = ROOT / "README.md"
 SPEAKERDECK_FEED = "https://speakerdeck.com/aoto.rss"
 TALKS_TAG = "TALKS-LIST"
 TALKS_COUNT = 3
+AOTOLOG_WORKS_PAGE = "https://www.aotolog.com/works/"
+AOTOLOG_WORKS_TAG = "AOTOLOG-WORKS-LIST"
+AOTOLOG_WORKS_COUNT = 3
+AOTOLOG_TOP_IMAGE = "https://www.aotolog.com/images/ogp/home.png"
 
 FONT = "'Segoe UI', Verdana, DejaVu Sans, sans-serif"
 BOLD_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -55,6 +59,8 @@ PLAQUE_W, PLAQUE_H = 276, 224
 PLAQUE_DISPLAY_W = 134
 # Compact link cards: 268 x 74 CSS px (rendered at 2x = 536 x 148).
 CARD_W, CARD_H = 268, 74
+# Four of these (top page image + subpages) span the same row width as three link cards.
+SITE_CARD_W, SITE_CARD_H = 200, 105
 LOGO_MAX_W = 186
 LOGO_MAX_H_WIDE = 62
 LOGO_MAX_H_SQUARE = 68
@@ -438,6 +444,33 @@ def qiita_glyph(color: str) -> str:
     )
 
 
+def works_glyph(color: str) -> str:
+    return (
+        f'<g transform="translate(5,3)" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round">'
+        '<rect x="2" y="1" width="18" height="24" rx="3"/>'
+        '<path d="M6.5 8h9M6.5 13h9M6.5 18h5.5"/>'
+        "</g>"
+    )
+
+
+def person_glyph(color: str) -> str:
+    return (
+        f'<g fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round">'
+        '<circle cx="16" cy="10" r="6"/>'
+        '<path d="M5 28c0-6 4.9-9.5 11-9.5S27 22 27 28"/>'
+        "</g>"
+    )
+
+
+def timeline_glyph(color: str) -> str:
+    return (
+        f'<g fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+        '<circle cx="16" cy="16" r="12"/>'
+        '<path d="M16 9v7l5 3"/>'
+        "</g>"
+    )
+
+
 def talk_glyph(color: str) -> str:
     return (
         f'<g transform="translate(2,3)" fill="none" stroke="{color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'
@@ -610,10 +643,14 @@ def talk_title(raw: str) -> str:
     return title
 
 
-def fetch_latest_talks() -> list[tuple[str, str]]:
-    request = urllib.request.Request(SPEAKERDECK_FEED, headers={"User-Agent": "Mozilla/5.0"})
+def fetch(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
-        channel = ET.fromstring(response.read())
+        return response.read()
+
+
+def fetch_latest_talks() -> list[tuple[str, str]]:
+    channel = ET.fromstring(fetch(SPEAKERDECK_FEED))
     talks = [
         (
             parsedate_to_datetime(item.findtext("pubDate", "")),
@@ -626,6 +663,32 @@ def fetch_latest_talks() -> list[tuple[str, str]]:
         raise ValueError(f"expected at least {TALKS_COUNT} decks, got {len(talks)}")
     talks.sort(key=lambda talk: talk[0], reverse=True)
     return [(url, title) for _, url, title in talks[:TALKS_COUNT]]
+
+
+def fetch_latest_works(shown_urls: set[str]) -> list[tuple[str, str, str]]:
+    """Return (url, source, title) for the newest AoToLog Works entries.
+
+    The site feed also carries awards and has no Works-only variant, so this reads
+    the Works page itself, which lists entries newest first. Entries that already
+    have a card in another row are skipped.
+    """
+    page = fetch(AOTOLOG_WORKS_PAGE).decode("utf-8")
+    works = []
+    for entry in re.findall(r'<article class="[^"]*\bworks-item\b[^"]*">(.*?)</article>', page, re.S):
+        link = re.search(
+            r'<a class="?entry-link"? aria-label="post link to ([^"]*)" href=("[^"]*"|[^\s>]+)', entry
+        )
+        source = re.search(r'<span class="?domain-name"?>(.*?)</span></div>', entry, re.S)
+        if not link or not source:
+            continue
+        url = html.unescape(link[2].strip('"'))
+        if url in shown_urls:
+            continue
+        japanese = re.sub(r'<span data-i18n-lang="?en"?>.*?</span>', "", source[1], flags=re.S)
+        works.append((url, html.unescape(re.sub(r"<[^>]+>", "", japanese)).strip(), html.unescape(link[1])))
+        if len(works) == AOTOLOG_WORKS_COUNT:
+            return works
+    raise ValueError(f"expected {AOTOLOG_WORKS_COUNT} Works entries, got {len(works)}")
 
 
 def parse_marker_items(readme: str, tag: str) -> list[tuple[str, str]]:
@@ -677,11 +740,13 @@ def replace_marker(readme: str, tag: str, inner: str) -> str:
 
 def write_post_and_talk_cards() -> None:
     readme = README.read_text() if README.exists() else ""
+    shown_urls: set[str] = set()
     for tag, (site, icon, generic, seed, prefix, glyph_fn, accent_key) in POST_SEED.items():
         items = parse_marker_items(readme, tag) or seed
         if items and items[0][1] in {"", "Zenn post", "Qiita post"}:
             by_url = {url: title for url, title in seed}
             items = [(url, by_url.get(url, title or site)) for url, title in items]
+        shown_urls.update(url for url, _ in items)
         for theme in (DARK, LIGHT):
             write_generic_ogp(themed(generic, theme), site, glyph_fn, accent_key, theme)
             icon_path = themed(icon, theme)
@@ -717,9 +782,88 @@ def write_post_and_talk_cards() -> None:
             )
     if talks:
         readme = replace_marker(readme, TALKS_TAG, marker_html("talks", "talk", talks))
+        shown_urls.update(url for url, _ in talks)
+
+    try:
+        works = fetch_latest_works(shown_urls)
+    except (OSError, ValueError) as error:
+        print(f"::warning::AoToLog Works unavailable, keeping current cards: {error}", file=sys.stderr)
+    else:
+        for theme in (DARK, LIGHT):
+            for index, (_, source, title) in enumerate(works, start=1):
+                render_ogp_png(
+                    themed(POSTS / f"aotolog-works-{index}.png", theme),
+                    source or "AoToLog",
+                    title,
+                    themed(POSTS / "icon-aotolog.svg", theme),
+                    theme.blue,
+                    theme,
+                )
+        items = [(url, title) for url, _, title in works]
+        readme = replace_marker(readme, AOTOLOG_WORKS_TAG, marker_html("posts", "aotolog-works", items))
 
     if README.exists():
         README.write_text(readme)
+
+
+# Pages in the AoToLog navigation. README.md links each card to its page.
+AOTOLOG_PAGES = [
+    ("works", "Works", "Writings · Talks · Notes", works_glyph),
+    ("person", "Person", "Bio · Community · Awards", person_glyph),
+    ("timeline", "Timeline", "Posts · Talks · Awards", timeline_glyph),
+]
+
+
+def write_aotolog_top_image() -> None:
+    try:
+        source = Image.open(BytesIO(fetch(AOTOLOG_TOP_IMAGE))).convert("RGBA")
+    except (OSError, ValueError) as error:
+        print(f"::warning::AoToLog image unavailable, keeping current image: {error}", file=sys.stderr)
+        return
+    scale = 3
+    size = (SITE_CARD_W * scale, SITE_CARD_H * scale)
+    source = source.resize(size, Image.Resampling.LANCZOS)
+    mask = Image.new("L", size, 0)
+    box = (2, 2, size[0] - 3, size[1] - 3)
+    ImageDraw.Draw(mask).rounded_rectangle(box, radius=8 * scale, fill=255)
+    source.putalpha(ImageChops.multiply(source.getchannel("A"), mask))
+    for theme in (DARK, LIGHT):
+        image = source.copy()
+        ImageDraw.Draw(image).rounded_rectangle(
+            box, radius=8 * scale, outline=theme.blue.border_rgba, width=4
+        )
+        image.save(themed(POSTS / "aotolog-top.png", theme), "PNG", optimize=True)
+
+
+def write_aotolog_page_cards() -> None:
+    scale = 2
+    width, height = SITE_CARD_W * scale, SITE_CARD_H * scale
+    site_font = ImageFont.truetype(CJK_FONT, 20, index=CJK_INDEX)
+    name_font = ImageFont.truetype(CJK_FONT, 36, index=CJK_INDEX)
+    note_font = ImageFont.truetype(CJK_REG_FONT, 23, index=CJK_REG_INDEX)
+    for theme in (DARK, LIGHT):
+        accent = theme.blue
+        for slug, name, note, glyph_fn in AOTOLOG_PAGES:
+            image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+            draw = ImageDraw.Draw(image, "RGBA")
+            draw.rounded_rectangle(
+                [2, 2, width - 3, height - 3],
+                radius=16,
+                fill=accent.bg_rgba,
+                outline=accent.border_rgba,
+                width=3,
+            )
+            icon_png = cairosvg.svg2png(
+                bytestring=icon_svg_doc(name, glyph_fn(accent.accent_hex)).encode("utf-8"),
+                output_width=30,
+                output_height=30,
+            )
+            image.alpha_composite(Image.open(BytesIO(icon_png)).convert("RGBA"), (22, 22))
+            draw.text((60, 37), "AoToLog", fill=(*accent.ink_rgb, 255), font=site_font, anchor="lm")
+            draw.text((width - 22, 37), "↗", fill=theme.site_text, font=site_font, anchor="rm")
+            draw.text((24, 104), name, fill=theme.title_text, font=name_font, anchor="lm")
+            draw.text((24, 160), note, fill=theme.site_text, font=note_font, anchor="lm")
+            image.save(themed(POSTS / f"aotolog-page-{slug}.png", theme), "PNG", optimize=True)
 
 
 def write_award_cards() -> None:
@@ -749,9 +893,12 @@ def main() -> None:
     write_tech_logos()
     write_award_cards()
     for theme in (DARK, LIGHT):
+        write_post_icon("icon-aotolog.svg", "AoToLog", works_glyph, "blue", theme)
         write_post_icon("icon-zenn.svg", "Zenn", zenn_glyph, "teal", theme)
         write_post_icon("icon-qiita.svg", "Qiita", qiita_glyph, "green", theme)
         write_talk_icon(theme)
+    write_aotolog_top_image()
+    write_aotolog_page_cards()
     write_post_and_talk_cards()
     print("wrote award cards, tech logos, and compact post/talk cards")
 
